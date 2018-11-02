@@ -3,9 +3,9 @@ Create unit for container with db
 
 [Unit]
 
-`Description=bla-bla-db docker container # any name
-Requires=docker.service
-After=docker.service`
+`Description=bla-bla-db docker container # any name`
+`Requires=docker.service`
+`After=docker.service`
 
 [Service]
 Restart=always
