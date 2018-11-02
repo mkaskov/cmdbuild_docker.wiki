@@ -1,35 +1,36 @@
-Create unit for container with db
-`/etc/systemd/system/bla-bla-db.service # any name`
+Create unit for container with db  
+/etc/systemd/system/bla-bla-db.service # any name
+   
+> [Unit]  
+> Description=bla-bla-db docker container # any name  
+> Requires=docker.service  
+> After=docker.service  
 
-[Unit]  
-`Description=bla-bla-db docker container # any name  
-Requires=docker.service  
-After=docker.service`
+> [Service]  
+> Restart=always  
+> ExecStart=/usr/bin/docker start -a bla-bla-db # bla-bla-db - container name  
+> ExecStop=/usr/bin/docker stop -t 2 bla-bla-db # bla-bla-db - container name  
+> TimeoutSec=30  
 
-[Service]
-Restart=always
-ExecStart=/usr/bin/docker start -a bla-bla-db # bla-bla-db - container name
-ExecStop=/usr/bin/docker stop -t 2 bla-bla-db # bla-bla-db - container name
-TimeoutSec=30
+> [Install]  
+> WantedBy=multi-user.target  
 
-[Install]
-WantedBy=multi-user.target
-
-Create unit for container with app
+Create unit for container with app  
 /etc/systemd/system/bla-bla-app.service # any name
 
-[Unit]
-Description=bla-bla-app docker container # any name
-Requires=docker.service
-After=docker.service bla-bla-db.service
+> [Unit]  
+> Description=bla-bla-app docker container # any name  
+> Requires=docker.service  
+> After=docker.service bla-bla-db.service  
 
-[Service]
-Restart=always
-ExecStart=/usr/bin/docker start -a bla-bla-app # bla-bla-app - container name
-ExecStop=/usr/bin/docker stop -t 2 bla-bla-app # bla-bla-app - container name
-TimeoutSec=30
-[Install]
-WantedBy=multi-user.target
+> [Service]  
+> Restart=always  
+> ExecStart=/usr/bin/docker start -a bla-bla-app # bla-bla-app - container name  
+> ExecStop=/usr/bin/docker stop -t 2 bla-bla-app # bla-bla-app - container name  
+> TimeoutSec=30  
+
+> [Install]  
+> WantedBy=multi-user.target  
 
 systemctl daemon-reload
 
